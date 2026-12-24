@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import type { TextAreaString } from '#content/app/types/fields'
+
+// The registry recognizes this field type even when the site omits Content.
+type TextAreaString = string
 
 // Props
 withDefaults(defineProps<{
