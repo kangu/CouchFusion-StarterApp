@@ -13,6 +13,8 @@ Use Node.js `^20.19.0 || >=22.12.0` with npm for the Node option. Workbench sets
 
 The dev server listens on `127.0.0.1:6018` by default. Use `NUXT_PORT` or `PORT` to change it. Configure the local CouchDB login through the site wizard. Keep `.env` private.
 
+Production builds go to `.output/dist`. Preview your last build with `bun run --bun preview` or `npm run preview`. Development uses a separate directory. Rebuild to include your latest edits in the production preview.
+
 ## Maintaining this template
 
 Keep the Nuxt scripts portable. The `couchfusion.componentRegistry` marker opts into runtime-specific script generation. The template uses Nuxt’s `jiti` runner so older launchers can still generate the registry. Keep the matching BaseLayers checkout up to date for automatic component updates.

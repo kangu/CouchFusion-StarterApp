@@ -105,11 +105,14 @@ export default defineNuxtConfig({
             }
         }
     },
-    nitro: {
-        output: {
-            dir: './.output/dist', // folder that already contains
-            publicDir: './.output/dist/public',
-            serverDir: './.output/dist/server',
+    // Keep the dev server's temporary files separate from the last production build.
+    $production: {
+        nitro: {
+            output: {
+                dir: './.output/dist',
+                publicDir: './.output/dist/public',
+                serverDir: './.output/dist/server',
+            }
         }
     }
 })
