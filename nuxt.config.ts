@@ -22,6 +22,7 @@ if (needsAdmin && !layers.extends.includes('../../layers/admin_workspace')) {
 
 export default defineNuxtConfig({
     compatibilityDate: '2025-10-25',
+    devServer: { port: Number(process.env.NUXT_PORT || process.env.PORT || 6018) },
     css: [
         '~/assets/css/fonts.css',
         '~/assets/css/main.css',

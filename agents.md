@@ -2,14 +2,15 @@
 - Framework: NuxtJS 4.1.2 with @nuxt/content@3.7.1
 - Language: TypeScript
 - UI/App Framework: TailwindCSS with @tailwindcss/vite@4.1.14
-- Deployment to web using bun run build
+- Use the runtime chosen for the generated site in `couchfusion.json`.
 
 # Build up knowledge
 - Read up the documentation from https://nuxt.com/docs/4.x/getting-started/introduction and https://content.nuxt.com/docs/getting-started
 
 # Commands
-- Always use "bun run build" when building the project, no "npm"
-- For component install, use "bun install", not npm
+- Use the site's chosen runtime for install, development and builds. Keep its lockfile.
+- For `bun` use `bun install`, `bun run --bun dev` and `bun run --bun build`.
+- For `node` use `npm install --install-links`, `npm run dev` and `npm run build`. The install flag includes dependencies of local layers.
 
 # Code Style
 - Follow the eslint rules strictly
@@ -42,6 +43,6 @@ their feature so to reuse them whenever possible.
 
 # Always Follow After Every Prompt!
 - Do not execute lint on the project as the final task
-- Do not nun "bun run build" and the end of the process for validation
+- Do not run a production build solely as an end-of-task check.
 - Persist inside docs/implementation_results folder the Implementation Summary dumped in the terminal for the current task. Between the Initial Prompt and the Implementation Summary, also include the Plan that was follwed to perform the implementation, then the proposed Next Steps.
 The filename should be the normalized iso datetime timestamp plus the extracted relevant title for the feature/task that was worked on.

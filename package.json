@@ -3,14 +3,17 @@
   "description": "Starting template for CouchFusion based site using Nuxt4",
   "type": "module",
   "private": true,
+  "couchfusion": {
+    "componentRegistry": true
+  },
   "scripts": {
     "build": "nuxt build",
-    "dev": "PORT=6018 nuxt dev --host 127.0.0.1",
+    "dev": "nuxt dev --host 127.0.0.1",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare && bun run registry:build",
-    "registry:build": "bun run ../../layers/content/scripts/generate-component-registry.mjs",
-    "registry:watch": "bun run ../../layers/content/scripts/watch-component-registry.mjs"
+    "postinstall": "nuxt prepare && jiti ../../layers/content/scripts/generate-component-registry.mjs",
+    "registry:build": "jiti ../../layers/content/scripts/generate-component-registry.mjs",
+    "registry:watch": "jiti ../../layers/content/scripts/watch-component-registry.mjs"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.0",
@@ -30,6 +33,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.55.1",
+    "jiti": "^2.5.1",
     "tailwind-merge": "3.3.1",
     "tailwindcss-animate": "^1.0.7"
   }
