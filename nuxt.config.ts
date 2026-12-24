@@ -14,8 +14,10 @@ const layers = {
     ],
 }
 const hasAuth = layers.extends.includes('../../layers/auth')
-const dashboard = hasAuth && layers.extends.includes('../../layers/analytics')
-const needsAdmin = dashboard || (hasAuth && layers.extends.includes('../../layers/content'))
+const hasContent = layers.extends.includes('../../layers/content')
+const hasAnalytics = layers.extends.includes('../../layers/analytics')
+const dashboard = hasAuth && hasAnalytics
+const needsAdmin = dashboard || (hasAuth && hasContent)
 if (needsAdmin && !layers.extends.includes('../../layers/admin_workspace')) {
     layers.extends.push('../../layers/admin_workspace')
 }
@@ -30,6 +32,20 @@ export default defineNuxtConfig({
     modules: ["@pinia/nuxt"],
     runtimeConfig: {
         dbLoginPrefix: 'ns-',
+        content: {
+            // Copied into a normal Builder page only on an unused content database.
+            starterHomepage: hasContent && {
+                title: 'Home',
+                description: 'Welcome to your new site.',
+                body: [['analytics-example', {
+                    __builderSectionId: 'welcome',
+                    heading: 'Welcome to your site',
+                    text: 'This is your homepage. Open Content Builder to change the heading, edit this text or add a new section.',
+                    showCounter: hasAnalytics,
+                }]],
+                meta: { builder: { sectionNamesById: { welcome: 'Welcome' } } },
+            },
+        },
         imagekit: {
             publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
             privateKey: process.env.IMAGEKIT_PRIVATE_KEY,

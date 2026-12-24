@@ -1,8 +1,18 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import type { TextAreaString } from '#content/app/types/fields'
 
-defineProps({
-  title: { type: String, default: 'Did the click count?' },
+// Props
+withDefaults(defineProps<{
+  heading?: string
+  text?: TextAreaString
+  showCounter?: boolean
+  title?: string
+}>(), {
+  heading: '',
+  text: '',
+  showCounter: true,
+  title: 'Did the click count?',
 })
 
 const { $analytics } = useNuxtApp()
@@ -27,8 +37,14 @@ const testClick = () => {
 </script>
 
 <template>
-  <section class="click-example" aria-label="Analytics example">
-    <div class="click-example__sheet">
+  <section class="click-example" :aria-label="heading || 'Analytics example'">
+    <header v-if="heading || text" class="click-example__intro">
+      <div>
+        <h1 v-if="heading">{{ heading }}</h1>
+        <p v-if="text">{{ text }}</p>
+      </div>
+    </header>
+    <div v-if="showCounter" class="click-example__sheet">
       <div>
         <h2>{{ title }}</h2>
         <p v-if="!ready">The counter starts at zero on each page load.</p>
@@ -54,21 +70,32 @@ const testClick = () => {
   color: #152f2b;
   font: 400 1rem/1.5 system-ui, sans-serif;
 }
+.click-example__intro > div, .click-example__sheet {
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7cqi, 6rem) clamp(1.25rem, 7cqi, 6rem);
+  max-width: 72rem;
+  overflow-wrap: anywhere;
+}
+.click-example__intro { background: white; }
+.click-example__intro p {
+  max-width: 54ch;
+  margin-bottom: 0;
+  text-wrap: pretty;
+  white-space: pre-line;
+}
 .click-example__sheet {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(10rem, 0.6fr);
   align-items: center;
   gap: clamp(2rem, 6cqi, 6rem);
-  margin-inline: auto;
-  padding: clamp(2.4rem, 9cqi, 8rem) clamp(1.25rem, 7cqi, 6rem);
-  max-width: 72rem;
 }
-h2 {
+h1, h2 {
   margin: 0;
   font: 650 clamp(2.1rem, 5cqi, 4.2rem)/1.04 system-ui, sans-serif;
   letter-spacing: -.05em;
-  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
+h1 { font-size: clamp(2.5rem, 6.5cqi, 5.5rem); }
 p strong { white-space: nowrap; }
 p {
   margin: 1.25rem 0 1.65rem;
