@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@source "../../../../../layers/admin_workspace/app/**/*.{vue,ts}";
+@source "../../../../../layers/analytics/admin/**/*.{vue,ts}";
+@source "../../../../../layers/auth/app/**/*.{vue,ts}";
+@source "../../../../../layers/content/app/**/*.{vue,ts}";
 
 /* Safelist all spacing utilities with responsive variants */
 @source inline("{,sm:,md:,lg:,xl:}{pt,pr,pb,pl,px,py,mt,mr,mb,ml,mx,my}-{0,1,2,4,6,8,12,24}");

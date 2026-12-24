@@ -1,21 +1,23 @@
 {
-  "name": "bitvocation",
+  "name": "couchfusion-starter",
   "description": "Starting template for CouchFusion based site using Nuxt4",
   "type": "module",
   "private": true,
   "scripts": {
     "build": "nuxt build",
-    "dev": "PORT=6018 nuxt dev --host",
+    "dev": "PORT=6018 nuxt dev --host 127.0.0.1",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
-    "registry:build": "bun run ../../cli-content/generate-component-registry.mjs",
-    "registry:watch": "bun run ../../cli-content/watch-component-registry.ts"
+    "postinstall": "nuxt prepare && bun run registry:build",
+    "registry:build": "bun run ../../layers/content/scripts/generate-component-registry.mjs",
+    "registry:watch": "bun run ../../layers/content/scripts/watch-component-registry.mjs"
   },
   "dependencies": {
     "@iconify/vue": "^5.0.0",
     "@pinia/nuxt": "0.11.2",
     "@tailwindcss/vite": "4.1.11",
+    "@vueuse/core": "13.9.0",
+    "apexcharts": "^8.10.0",
     "nuxt": "4.1.2",
     "pinia": "3.0.3",
     "vue": "3.5.22",

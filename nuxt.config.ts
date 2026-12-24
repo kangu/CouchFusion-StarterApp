@@ -1,4 +1,24 @@
+import { basename } from "node:path";
+import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
+
+// CouchFusion rewrites this list when it scaffolds a site.
+const layers = {
+    extends: [
+        '../../layers/auth',
+        '../../layers/orders',
+        '../../layers/database',
+        '../../layers/content',
+        '../../layers/analytics',
+        '../../layers/imagekit'
+    ],
+}
+const hasAuth = layers.extends.includes('../../layers/auth')
+const dashboard = hasAuth && layers.extends.includes('../../layers/analytics')
+const needsAdmin = dashboard || (hasAuth && layers.extends.includes('../../layers/content'))
+if (needsAdmin && !layers.extends.includes('../../layers/admin_workspace')) {
+    layers.extends.push('../../layers/admin_workspace')
+}
 
 export default defineNuxtConfig({
     compatibilityDate: '2025-10-25',
@@ -16,15 +36,9 @@ export default defineNuxtConfig({
         },
         public: {
             siteUrl: process.env.PUBLIC_SITE_URL,
+            appSlug: basename(fileURLToPath(new URL('.', import.meta.url))),
             analytics: {
-                umami: {
-                    websiteId: process.env.UMAMI_WEBSITE_ID,
-                    excludedPaths: process.env.NUXT_PUBLIC_UMAMI_EXCLUDED_PATHS
-                        ? process.env.NUXT_PUBLIC_UMAMI_EXCLUDED_PATHS.split(',')
-                            .map((path) => path.trim())
-                            .filter(Boolean)
-                        : ['/confirm-login'],
-                }
+                admin: { enabled: dashboard }
             },
             // Configure auth layer login path (optional - defaults to /login)
             authLoginPath: '/login',
@@ -34,14 +48,7 @@ export default defineNuxtConfig({
             }
         }
     },
-    extends: [
-        '../../layers/auth',
-        '../../layers/orders',
-        '../../layers/database',
-        '../../layers/content',
-        '../../layers/analytics',
-        '../../layers/imagekit'
-    ],
+    ...layers,
     app: {
         pageTransition: {
             name: 'page',

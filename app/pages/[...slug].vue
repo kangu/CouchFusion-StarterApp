@@ -5,6 +5,7 @@ import { contentToMinimalDocument } from '#content/utils/page-documents'
 import { useContentLiveUpdates } from '#content/app/composables/useContentLiveUpdates'
 
 const route = useRoute()
+const { public: { appSlug } } = useRuntimeConfig()
 
 if (route.path.startsWith('/api/')) {
   throw createError({
@@ -74,11 +75,11 @@ watch(pageDocument, (newDoc) => {
 })
 
 useHead(() => ({
-  title: pageDocument.value?.seo.title || pageDocument.value?.title || 'Radustanciu',
+  title: pageDocument.value?.seo.title || pageDocument.value?.title || appSlug,
   meta: [
     {
       name: 'description',
-      content: pageDocument.value?.seo.description || 'Radustanciu content page'
+      content: pageDocument.value?.seo.description || pageDocument.value?.title || appSlug
     }
   ]
 }))
