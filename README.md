@@ -16,3 +16,5 @@ The dev server listens on `127.0.0.1:6018` by default. Use `NUXT_PORT` or `PORT`
 ## Maintaining this template
 
 Keep the Nuxt scripts portable. The `couchfusion.componentRegistry` marker opts into runtime-specific script generation. The template uses Nuxt’s `jiti` runner so older launchers can still generate the registry. Keep the matching BaseLayers checkout up to date for automatic component updates.
+
+The explicit Commander 14 development dependency satisfies the Nuxt CLI completion plugin on Node.js 20 and newer. It lets SVGO keep its own Commander 11 dependency. Without it, npm 9 can write a lockfile that fails on the next `npm ci`. When updating Nuxt, check a clean reinstall with `npm ci` and `bun install --frozen-lockfile` in separate generated sites.
