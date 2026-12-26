@@ -4,13 +4,18 @@
   "type": "module",
   "private": true,
   "couchfusion": {
-    "componentRegistry": true
+    "componentRegistry": true,
+    "splitBuilds": true
   },
   "scripts": {
-    "build": "nuxt build",
+    "build": "node build-policy/run.mjs build public",
+    "build:public": "node build-policy/run.mjs build public",
+    "build:admin": "node build-policy/run.mjs build admin",
     "dev": "nuxt dev --host 127.0.0.1",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
+    "generate": "node build-policy/run.mjs generate public",
+    "preview": "node build-policy/run.mjs preview public",
+    "preview:public": "node build-policy/run.mjs preview public",
+    "preview:admin": "node build-policy/run.mjs preview admin",
     "postinstall": "nuxt prepare && jiti ../../layers/content/scripts/generate-component-registry.mjs",
     "registry:build": "jiti ../../layers/content/scripts/generate-component-registry.mjs",
     "registry:watch": "jiti ../../layers/content/scripts/watch-component-registry.mjs"

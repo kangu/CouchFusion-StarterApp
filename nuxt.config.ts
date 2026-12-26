@@ -1,3 +1,4 @@
+import { productionBuild } from "./build-policy/module.mjs";
 import { basename, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
@@ -144,14 +145,5 @@ export default defineNuxtConfig({
             }
         }
     },
-    // Keep the dev server's temporary files separate from the last production build.
-    $production: {
-        nitro: {
-            output: {
-                dir: './.output/dist',
-                publicDir: './.output/dist/public',
-                serverDir: './.output/dist/server',
-            }
-        }
-    }
+    $production: productionBuild(),
 })

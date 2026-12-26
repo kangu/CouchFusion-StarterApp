@@ -1,5 +1,8 @@
 # Nuxt dev/build outputs
 .output
+.output_admin
+.nuxt-public
+.nuxt-admin
 .data
 .nuxt
 .nitro

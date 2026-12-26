@@ -21,15 +21,24 @@ Start the dev server and select **Open Content Builder**. At `/login`, enter the
 
 ## Edit the homepage
 
-With the matching Content layer, the first start creates a published **Home** page at `/` in an unused content database. Choose **Open site** in Workbench to see it. In Content Builder, open **Home**, expand **Welcome** and edit **Heading** and **Text**. The section uses **Analytics Example**. The **Show Counter** option starts on only if you enabled Analytics. You can turn it off without losing your text.
+With the matching Content layer, the first development or private admin start can seed a published **Home** page at `/` in an unused content database. Choose **Open site** in Workbench to see it. If you selected a homepage design, edit its sections in Content Builder. If you chose an empty site, create and publish a page at `/`. The standalone welcome page uses **Analytics Example**, with a **Show Counter** option when Analytics is enabled.
 
 The starter leaves existing content and deleted pages alone. Customize `starterWelcome` in `nuxt.config.ts` before the first start, or set `runtimeConfig.content.starterHomepage` to `false` to start without a homepage. Later changes belong in Content Builder.
 
 If you deselect Content in the workspace’s **Create site** wizard, `/` uses the same component directly. Edit `starterWelcome` in `nuxt.config.ts` or create your own `app/pages/index.vue` to replace it. This route needs no content database.
 
-## Preview a production build
+## Build the public site and private admin
 
-Production builds go to `.output/dist`. Preview your last build with `bun run --bun preview` or `npm run preview`. Development uses a separate directory. Rebuild to include your latest edits in the production preview.
+The standard `build` and `preview` commands select public. Use the same package manager for the explicit targets.
+
+| Target | Build | Preview | Directory |
+| --- | --- | --- | --- |
+| Public website | `build:public` | `preview:public` | `.output/dist` |
+| Private admin | `build:admin` | `preview:admin` | `.output_admin/dist` |
+
+For example, run `npm run build:admin` followed by `npm run preview:admin`, or `bun run --bun build:admin` followed by `bun run --bun preview:admin`. The two previews default to ports 3000 and 3001. Development keeps its own files and includes both sets of routes.
+
+Only the visitor service belongs on the public domain. The admin service binds to loopback and needs a separate restricted origin. Use [the deployment guide](build-policy/README.md) to review runtime settings, the route inventory and launch checks. New routes are private until you add their exact source, URL and method to [the visitor policy](build-policy/public.mjs). Public Content reads ignore editor sessions and require a single published, publicly accessible page.
 
 ## Maintaining this template
 
